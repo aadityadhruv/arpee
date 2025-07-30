@@ -4,7 +4,7 @@ project(arpee VERSION 1.0
   DESCRIPTION "Respond to arp packets"
   LANGUAGES C)
 
-message("Building Silph Scope...")
+message("Building Arpee...")
 message("Compiler: ${CMAKE_CXX_COMPILER_ID}")
 
 add_subdirectory(src)
