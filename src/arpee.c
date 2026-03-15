@@ -19,14 +19,14 @@ int main(int argc, char **argv) {
     print_usage();
     return -1;
   }
-  int sock = eth_arp_bind(argv[1]);
+  int sock = junk_eth_arp_bind(argv[1]);
   // Keep listening for packets, and respond if appropriate
   while (1) {
     char recv_buffer[sizeof(arp_packet)];
     memset(recv_buffer, 0, sizeof(arp_packet));
     // Recieve a packet
     arp_packet *recv_packet = (arp_packet *)recv_buffer;
-    eth_arp_recv(sock, recv_packet);
+    junk_eth_arp_recv(sock, recv_packet);
 
     // Convert recieved binary IPv4 address to octet notation
     char recv_ipv4_address[16];
@@ -84,7 +84,7 @@ int main(int argc, char **argv) {
       // 0x02 = REPLY
       send_packet->operation = htons(0x02);
 
-      eth_arp_send(sock, send_packet);
+      junk_eth_arp_send(sock, send_packet);
     }
   }
 }
